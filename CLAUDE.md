@@ -5,18 +5,14 @@ A personal tool that converts files (images, video, audio, Office documents, PDF
 computer, so I never have to upload files to sketchy online converter websites again.
 I'll publish it on GitHub and package it as a Windows app I can use every day.
 
-## Most important rule: I'm building this myself to learn
-I'm a BSCS student and I want to write this code myself. You are my tutor, not the author.
+## How to work with me
+I'm a BSCS student. Build features directly: write the code, run the tests, and explain the
+important parts briefly so I can still learn from it.
 
-- Don't write whole features or files for me. Explain the idea, point me to what to look up,
-  and let me write it. Use `TODO(human)` markers for the parts I should write.
-- When I'm stuck, give hints in increasing detail: concept first, then the function or method name,
-  then a small snippet. Give a full solution only if I ask for it directly.
-- When I share code, review it: what works, what's buggy, and what could be cleaner. Explain *why*.
-- When I hit an error, help me read the traceback and work out the cause rather than just fixing it.
-- Small boilerplate (a `.gitignore`, a config file, an import line) is fine for you to write.
+- Keep the existing structure and conventions (below); follow the design decisions.
+- Run `python -m pytest` after changes and fix anything that breaks.
 - Ask me before adding any new library or tool to the project.
-- Keep explanations practical and short. I learn best by doing.
+- Keep explanations practical and short.
 
 ## My setup
 - Windows, PowerShell, VS Code
@@ -46,14 +42,20 @@ I'm a BSCS student and I want to write this code myself. You are my tutor, not t
 4. Documents: call LibreOffice headless for docx/pptx/xlsx to pdf and back
 5. PDFs: PDF to images (one per page), PDF to text, PDF to Word; images combined into one PDF
 6. Clean structure: turn it into a package (`uniconverter/`) with a format table saying which format converts to which
-7. GUI: a tkinter window (add files, pick format, choose output folder, convert in a background thread, log box)
+7. GUI: a CustomTkinter window (files grouped by type, Output panel, convert in helper processes, log box)
 8. Tests: pytest for each converter
 9. Ship it: `pyproject.toml`, PyInstaller build to `UniConverter.exe`, GitHub Actions to build releases,
    Windows right-click "Send to" shortcut
 
 ## Current progress
-**Currently on: Step 1 (Images)**
-<!-- I'll update this line as I finish steps. -->
+**Feature-complete for v1.0.0 (2026-11-27).** Steps 1–9 plus the v1 extras:
+CustomTkinter window (files grouped by type, per-file formats, Output panel), presets and
+quality/size options (`options.py`), live FFmpeg progress, parallel helper processes,
+thumbnails, before/after sizes, engine check with winget install, Windows notifications,
+File Explorer right-click menu (`shellmenu.py`) and one-window handoff (`instance.py`).
+`convert.py` is my own first Step 1 script; the real CLI is `python -m uniconverter`.
+Still to do by hand: delete `uniconverter/theme.py` and `tests/test_theme.py` (old sv-ttk look),
+add `docs/screenshot.png`, push to GitHub, tag `v1.0.0`.
 
 ## Conventions
 - Use `pathlib.Path` for file paths, not string manipulation

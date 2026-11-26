@@ -11,6 +11,15 @@ __pycache__/
 # Test output / sample files
 output/
 samples/
+/test.*
+/test (*).*
+.pytest_cache/
+
+# PyInstaller build output
+build/
+dist/
+*.spec
+*.egg-info/
 
 # Editor / OS
 .vscode/
